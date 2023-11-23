@@ -25,7 +25,7 @@ What can do on a submodule:
 
 ## Remove a Submodule From Current Repository
 
-According to this answer :
+According to [this answer](https://stackoverflow.com/a/16162000/12509229) :
 
 1. `git submodule deinit /path/to/submodule` : unregister submodule from `.git/config`
 2. remove `.git/modules/path/to/submodule` manually
