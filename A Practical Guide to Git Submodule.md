@@ -16,12 +16,22 @@ This clone will be a very full clone, which means not so many configs can play a
 
 ## Change Settings of Submodules
 
-Since there's no `.git` folder inside the submodule path, running any git command will apply to the root repo. To actually run git command in submodules, change working directory to `.git/modules/path/to/submodule` . It is recommanded to open a new terminal tab/window to do this thing.
+There're two paths available:
 
-What can do on a submodule:
+* `/path/to/submodule`
+* `.git/modules/path/to/submodule`
 
-* change branch/remote/...
+Change working directory into one of them, then any git commands will apply to the submodule. For the first path, if it's not been cloned, commands would apply to the root. It is recommended to open a new terminal tab/window for changes within a submodule.
+
+What can do in a submodule:
+
+* pull upstream changes
 * setup sparse checkout
+
+What can NOT do (or not be recommended) in a submodule:
+
+* change branch (use `git submodule set-branch` instead)
+* change remote info (use `git submodule set-url` instead)
 
 ## Remove a Submodule From Current Repository
 
