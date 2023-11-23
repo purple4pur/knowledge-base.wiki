@@ -78,7 +78,7 @@ Same as `git submodule status` without parameters.
 
 ### `git submodule status`
 
-List all submodules with paths and using hashes. Hashes may have a prefix:
+List all submodules with paths and recorded hashes. Hashes may have a prefix:
 
 * `-` : not initialized. An `init` or `update --init` is wanted
 * `+` : currently checked out hash differs from the recorded one. An `update` is wanted
