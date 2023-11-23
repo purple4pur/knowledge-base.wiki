@@ -1,7 +1,7 @@
 ## Add a Submodule
 
 ```bash
-git submodule add <repo_url> <path>
+git submodule add <repo_url> [<path>]
 ```
 
 Running this command will:
@@ -21,7 +21,7 @@ There're two paths available:
 * `/path/to/submodule`
 * `.git/modules/path/to/submodule`
 
-Change working directory into one of them, then any git commands will apply to the submodule. For the first path, if it's not been cloned, commands would apply to the root. It is recommended to open a new terminal tab/window for changes within a submodule.
+Change working directory into one of them, then any git commands will apply to the submodule. For the first path, if it's not been cloned, commands would apply to the top-level repository. It is recommended to open a new terminal tab/window for changes within a submodule.
 
 What can do in a submodule:
 
@@ -33,6 +33,15 @@ What can NOT do (or not be recommended) in a submodule:
 * change branch (use `git submodule set-branch` instead)
 * change remote info (use `git submodule set-url` instead)
 
+## Pull Upstream Changes
+
+Two ways:
+
+* `git submodule update --remote [<path>]`
+* OR: `git pull` in the submodule
+
+Remember to commit this action.
+
 ## Remove a Submodule From Current Repository
 
 According to [this answer](https://stackoverflow.com/a/16162000/12509229) :
@@ -40,10 +49,6 @@ According to [this answer](https://stackoverflow.com/a/16162000/12509229) :
 1. `git submodule deinit /path/to/submodule` : unregister submodule from `.git/config`
 2. remove `.git/modules/path/to/submodule` manually
 3. `git rm /path/to/submodule` : remove submodule folder, unregister from `.gitmodules` and stage changes
-
-## Pull Upstream Changes
-
-TBD
 
 ## Submodule Commands Explanation
 
