@@ -18,10 +18,10 @@ This clone will be a very full clone, which means not so many configs can play a
 
 There're two paths available:
 
-* `/path/to/submodule`
+* `/path/to/submodule` (recommended)
 * `.git/modules/path/to/submodule` (the actual path of the `.git` folder)
 
-Change working directory into one of them, then any git commands will apply to the submodule. For the first path, if it's not been cloned, commands would apply to the top-level repository. It is recommended to open a new terminal tab/window for changes within a submodule.
+Change working directory into one of them, then any git commands will apply to the submodule. For the first path, if is not been cloned, commands would still apply to the top-level repository. It is recommended to open a new terminal tab/window for changes within a submodule.
 
 What can do in a submodule:
 
@@ -41,6 +41,20 @@ Two ways:
 * OR: `git pull` in the submodule
 
 Pulling upstream will also update the recorded hashes. Don't forget to commit this action.
+
+## Clone a Repository With Its Submodules
+
+If is a first-time clone:
+
+```bash
+git clone --recursive <...>
+```
+
+If is an existing repository:
+
+```bash
+git submodule update --init
+```
 
 ## Remove a Submodule From Current Repository
 
