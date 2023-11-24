@@ -48,7 +48,7 @@ git sparse-checkout init/set/add [--no-cone] # no files here
 
 `--cone` is more like a "smart" mode:
 
-* It automatically add `/*` and `!/*/` to `.git/info/sparse-checkout` (which means it **always allows root files** such as `/README.md` . It is impossible to filter them out.)
+* It automatically add `/*` and `!/*/` to `.git/info/sparse-checkout` (which means it **always allows top-level files** such as `/README.md` . It is impossible to filter them out.)
 * When `set/add` , for example, passing `lua` will become a `/lua/` line in `.git/info/sparse-checkout`
 
 `--no-cone` is somewhat "manual" mode:
