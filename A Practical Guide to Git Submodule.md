@@ -89,6 +89,14 @@ Don't forget to commit changes.
 
 Mostly the same as [#Change Tracking Branch](#Change-Tracking-Branch) , but change `url = <URL>` line instead.
 
+## Move a Submodule to a New Path
+
+```bash
+git mv /path/to/submodule /new/path
+```
+
+`git mv` handles everything.
+
 ## Remove a Submodule From Current Repository
 
 According to [this answer](https://stackoverflow.com/a/16162000/12509229) :
