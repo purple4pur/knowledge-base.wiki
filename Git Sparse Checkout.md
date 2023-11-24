@@ -18,6 +18,14 @@ Internally, sparse-checkout maintains two files:
 1. `.git/config` , where stores the feature ON/OFF flags
 2. `.git/info/sparse-checkout` . This file has a format the same as `.gitignore` but plays a **whitelist** role , and is the one `set/add` write to.
 
+Alternatively, the user can edit `.git/info/sparse-checkout` manually. (See also: [#`--cone` (default flag) vs `--no-cone`](#--cone-default-flag-vs---no-cone) )
+
+## List Current Settings
+
+```bash
+git sparse-checkout list
+```
+
 ## Disable/Re-enable
 
 ### Disable
