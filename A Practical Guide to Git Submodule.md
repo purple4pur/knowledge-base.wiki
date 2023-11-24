@@ -20,13 +20,22 @@ git submodule add <repo_url> [<path>]
 
 Running this command will:
 
-* clone `<repo_url>` into `<path>` , but separate its `.git` folder (see [below](#Change-Settings-of-Submodules) )
+* clone `<repo_url>` into `<path>` , but separate its `.git` folder (see [#Change Settings of Submodules](#Change-Settings-of-Submodules) )
 * add submodule infomation into `.gitmodules`
 * register submodule in `.git/modules/path/to/submodule` (where the `.git` folder is actually in)
 * register submodule in `.git/config` (do a `git submodule init` )
 * stage `.gitmodules` and the submodule folder
 
 This clone will be a very full clone, which means not so many configs can play a role.
+
+## Pull Upstream Changes
+
+Two ways:
+
+* `git submodule update --remote [<path>]`
+* OR: `git pull` in the submodule
+
+Pulling upstream will also update the recorded hashes. Don't forget to commit changes.
 
 ## Change Settings of Submodules
 
@@ -44,8 +53,8 @@ What can do in a submodule:
 
 What can NOT do (or not be recommended) in a submodule:
 
-* change branch (see [below](#Change-Tracking-Branch) )
-* change remote info (use `git submodule set-url` instead)
+* change branch (see [#Change Tracking Branch](#Change-Tracking-Branch) )
+* change remote url (see [#Change Submodule URL](#Change-Submodule-URL) )
 
 ## Change Tracking Branch
 
@@ -72,18 +81,13 @@ git submodule update --remote [<path>]
 This command will:
 
 1. do a `git pull; git checkout origin/<remote-branch>` in submodules
-2. update recorded hash (checked with `status`. See [below](#git-submodule-status) )
+2. update recorded hash (checked with `status`. See [#`git submodule status`](#git-submodule-status) )
 
 Don't forget to commit changes.
 
-## Pull Upstream Changes
+## Change Submodule URL
 
-Two ways:
-
-* `git submodule update --remote [<path>]`
-* OR: `git pull` in the submodule
-
-Pulling upstream will also update the recorded hashes. Don't forget to commit changes.
+Mostly the same as [#Change Tracking Branch](#Change-Tracking-Branch) , but change `url = <URL>` line instead.
 
 ## Remove a Submodule From Current Repository
 
@@ -114,7 +118,7 @@ List all submodules with paths and **current hashes**. Hashes may have a prefix:
 
 ### `git submodule add`
 
-Add a new submodule. See [above](#Add-a-Submodule) .
+Add a new submodule. See [#Add a Submodule](#Add-a-Submodule) .
 
 ### `git submodule init/deinit`
 
@@ -125,7 +129,7 @@ Add a new submodule. See [above](#Add-a-Submodule) .
 Checkout the recorded hash of submodules. Some options:
 
 * `--init` : shorthand of `init` then `update`
-* `--remote` : pull upstream and update recorded hashes. See [above](#Pull-Upstream-Changes)
+* `--remote` : pull upstream and update recorded hashes. See [#Pull Upstream Changes](#Pull-Upstream-Changes)
 * `--recursive` : `update` all nested submodules
 
 ### `git submodule foreach <command>`
