@@ -1,3 +1,17 @@
+## Clone a Repository With Its Submodules
+
+If is a first-time clone:
+
+```bash
+git clone --recursive <...>
+```
+
+If is an existing repository:
+
+```bash
+git submodule update --init
+```
+
 ## Add a Submodule
 
 ```bash
@@ -30,8 +44,37 @@ What can do in a submodule:
 
 What can NOT do (or not be recommended) in a submodule:
 
-* change branch (use `git submodule set-branch` instead)
+* change branch (see [below](#Change-Tracking-Branch) )
 * change remote info (use `git submodule set-url` instead)
+
+## Change Tracking Branch
+
+A submodule can only be tracked with a **remote named branch**, not a hash, not a local branch.
+
+### 1. Update Branch Setting
+
+* `git submodule set-branch -b <remote-branch> <module>` (not recommended - verbose and easy to mismatch)
+* OR: manually append `branch = <remote-branch>` below submodule's url in `.gitmodules`
+
+Warning: `<module>` must match with the name in `.gitmodules` .
+
+If want to remove this setting (means to use the default branch):
+
+* `git submodule set-branch -d <module>` (not recommended)
+* OR: manually remove the `branch = <remote-branch>` line
+
+### 2. Switch to the New Branch
+
+```bash
+git submodule update --remote [<path>]
+```
+
+This command will:
+
+1. do a `git pull; git checkout origin/<remote-branch>` in submodules
+2. update recorded hash (checked with `status`. See [below](#git-submodule-status) )
+
+Don't forget to commit changes.
 
 ## Pull Upstream Changes
 
@@ -40,21 +83,7 @@ Two ways:
 * `git submodule update --remote [<path>]`
 * OR: `git pull` in the submodule
 
-Pulling upstream will also update the recorded hashes. Don't forget to commit this action.
-
-## Clone a Repository With Its Submodules
-
-If is a first-time clone:
-
-```bash
-git clone --recursive <...>
-```
-
-If is an existing repository:
-
-```bash
-git submodule update --init
-```
+Pulling upstream will also update the recorded hashes. Don't forget to commit changes.
 
 ## Remove a Submodule From Current Repository
 
@@ -78,10 +107,10 @@ Same as `git submodule status` without parameters.
 
 ### `git submodule status`
 
-List all submodules with paths and recorded hashes. Hashes may have a prefix:
+List all submodules with paths and **current hashes**. Hashes may have a prefix:
 
 * `-` : not initialized. An `init` or `update --init` is wanted
-* `+` : currently checked out hash differs from the recorded one. An `update` is wanted
+* `+` : currently checked out hash differs from the **recorded one**. An `update` is wanted
 
 ### `git submodule add`
 
