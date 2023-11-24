@@ -56,7 +56,7 @@ A submodule can only be tracked with a **remote named branch**, not a hash, not 
 * `git submodule set-branch -b <remote-branch> <module>` (not recommended - verbose and easy to mismatch)
 * OR: manually append `branch = <remote-branch>` below submodule's url in `.gitmodules`
 
-Warning: `<module>` must match with the name in `.gitmodules` .
+Warning: `<module>` must match the name in `.gitmodules` .
 
 If want to remove this setting (means to use the default branch):
 
