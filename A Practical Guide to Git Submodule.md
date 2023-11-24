@@ -49,7 +49,7 @@ Change working directory into one of them, then any git commands will apply to t
 What can do in a submodule:
 
 * pull upstream changes
-* setup sparse checkout
+* setup [sparse checkout](./Git Sparse Checkout.md)
 
 What can NOT do (or not be recommended) in a submodule:
 
@@ -99,11 +99,11 @@ git mv /path/to/submodule /new/path
 
 ## Remove a Submodule From Current Repository
 
-According to [this answer](https://stackoverflow.com/a/16162000/12509229) :
-
 1. `git submodule deinit /path/to/submodule` : unregister submodule from `.git/config`
 2. remove `.git/modules/path/to/submodule` manually
 3. `git rm /path/to/submodule` : remove submodule folder, unregister from `.gitmodules` and stage changes
+
+[Reference](https://stackoverflow.com/a/16162000/12509229)
 
 ## Submodule Command Explanation
 
