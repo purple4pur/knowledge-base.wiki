@@ -2,6 +2,8 @@
 
 Checkout only part of the entire repository. Focus on files you need.
 
+Keep in mind: sparse-checkout settings are only kept in local copy. Won't be pushed. Won't be cloned.
+
 ## Enable/Set/Add
 
 ```bash
@@ -39,7 +41,7 @@ git sparse-checkout disable
 ### Re-enable
 
 ```bash
-git sparse-checkout init/set/add [--no-cone] # no files here
+git sparse-checkout add # no files here
 ```
 
 : turn on flags, continue using current `.git/info/sparse-checkout` .

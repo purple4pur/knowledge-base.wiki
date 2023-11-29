@@ -49,7 +49,7 @@ Change working directory into one of them, then any git commands will apply to t
 What can do in a submodule:
 
 * pull upstream changes
-* setup [sparse checkout](./Git-Sparse-Checkout)
+* setup [sparse checkout](./Git-Sparse-Checkout) (not that practical)
 
 What can NOT do (or not be recommended) in a submodule:
 
