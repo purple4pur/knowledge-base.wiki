@@ -19,3 +19,12 @@
 [diff]
     tool = meld
 ```
+
+## CLI Command
+
+```
+git config --global --list
+           --local  --get
+                    --set   user.email "xxx@yyy.zzz"
+                    --unset
+```
